@@ -1,0 +1,19 @@
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero {
+        padding-block: 3.5rem;
+    }
+
+    #apod {
+        padding: 1.25rem;
+    }
+}
