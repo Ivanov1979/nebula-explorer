@@ -6,14 +6,27 @@ import {
 import {
     displayApod,
     displayApodError,
+    displayFavorites,
     displayNebulaResults,
     displaySearchError,
     displaySearchLoading,
-    displaySearchSuccess
+    displaySearchSuccess,
+    showFavoriteMessage
 } from "./ui.js";
+
+import {
+    addFavorite,
+    getFavorites,
+    isFavorite,
+    removeFavorite
+} from "./storage.js";
 
 const searchForm = document.querySelector("#search-form");
 const searchInput = document.querySelector("#search-input");
+const resultsContainer =
+    document.querySelector("#nebula-results");
+const favoritesContainer =
+    document.querySelector("#favorites-container");
 
 async function loadApod() {
     try {
@@ -62,16 +75,86 @@ function handleSearch(event) {
     loadNebulaResults(searchTerm);
 }
 
+function handleResultClick(event) {
+    const favoriteButton = event.target.closest(
+        '[data-action="add-favorite"]'
+    );
+
+    if (!favoriteButton) {
+        return;
+    }
+
+    try {
+        const nebula = JSON.parse(
+            favoriteButton.dataset.nebula
+        );
+
+        if (isFavorite(nebula.nasaId)) {
+            showFavoriteMessage(
+                `${nebula.title} is already in your favorites.`
+            );
+            return;
+        }
+
+        const updatedFavorites = addFavorite(nebula);
+
+        displayFavorites(updatedFavorites);
+
+        favoriteButton.textContent = "♥ Saved";
+        favoriteButton.disabled = true;
+
+        showFavoriteMessage(
+            `${nebula.title} was added to favorites.`
+        );
+    } catch (error) {
+        console.error("Could not save favorite:", error);
+
+        showFavoriteMessage(
+            "This nebula could not be saved."
+        );
+    }
+}
+
+function handleFavoriteClick(event) {
+    const removeButton = event.target.closest(
+        '[data-action="remove-favorite"]'
+    );
+
+    if (!removeButton) {
+        return;
+    }
+
+    const nasaId = removeButton.dataset.nasaId;
+    const updatedFavorites = removeFavorite(nasaId);
+
+    displayFavorites(updatedFavorites);
+    showFavoriteMessage("The favorite was removed.");
+}
+
 function initializeApp() {
-    if (!searchForm || !searchInput) {
-        console.error("The search form or search input was not found.");
+    if (
+        !searchForm ||
+        !searchInput ||
+        !resultsContainer ||
+        !favoritesContainer
+    ) {
+        console.error(
+            "One or more required interface elements were not found."
+        );
         return;
     }
 
     searchForm.addEventListener("submit", handleSearch);
+    resultsContainer.addEventListener("click", handleResultClick);
+    favoritesContainer.addEventListener(
+        "click",
+        handleFavoriteClick
+    );
+
+    displayFavorites(getFavorites());
 
     loadApod();
-    loadNebulaResults("nebula");
+    loadNebulaResults("Orion Nebula");
 }
 
 initializeApp();
