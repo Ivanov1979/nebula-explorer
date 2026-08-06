@@ -16,4 +16,21 @@
     #apod {
         padding: 1.25rem;
     }
+
+    .section-heading {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .search-controls {
+        flex-direction: column;
+    }
+
+    .catalog-section {
+        padding: 1.25rem;
+    }
+
+    .nebula-grid {
+        grid-template-columns: 1fr;
+    }
 }
