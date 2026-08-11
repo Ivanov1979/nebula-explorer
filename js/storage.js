@@ -12,20 +12,26 @@ const FAVORITES_KEY = "nebulaExplorerFavorites";
  * @returns {Array}
  */
 export function getFavorites() {
-    const savedFavorites = localStorage.getItem(FAVORITES_KEY);
+    const savedFavorites =
+        localStorage.getItem(FAVORITES_KEY);
 
     if (!savedFavorites) {
         return [];
     }
 
     try {
-        const parsedFavorites = JSON.parse(savedFavorites);
+        const parsedFavorites =
+            JSON.parse(savedFavorites);
 
         return Array.isArray(parsedFavorites)
             ? parsedFavorites
             : [];
     } catch (error) {
-        console.error("Could not read saved favorites:", error);
+        console.error(
+            "Could not read saved favorites:",
+            error
+        );
+
         return [];
     }
 }
@@ -50,7 +56,8 @@ export function saveFavorites(favorites) {
  */
 export function isFavorite(nasaId) {
     return getFavorites().some(
-        (favorite) => favorite.nasaId === nasaId
+        (favorite) =>
+            favorite.nasaId === nasaId
     );
 }
 
@@ -61,19 +68,27 @@ export function isFavorite(nasaId) {
  * @returns {Array}
  */
 export function addFavorite(nebula) {
-    const favorites = getFavorites();
+    const favorites =
+        getFavorites();
 
-    const alreadyExists = favorites.some(
-        (favorite) => favorite.nasaId === nebula.nasaId
-    );
+    const alreadyExists =
+        favorites.some(
+            (favorite) =>
+                favorite.nasaId === nebula.nasaId
+        );
 
     if (alreadyExists) {
         return favorites;
     }
 
-    const updatedFavorites = [...favorites, nebula];
+    const updatedFavorites = [
+        ...favorites,
+        nebula
+    ];
 
-    saveFavorites(updatedFavorites);
+    saveFavorites(
+        updatedFavorites
+    );
 
     return updatedFavorites;
 }
@@ -85,13 +100,18 @@ export function addFavorite(nebula) {
  * @returns {Array}
  */
 export function removeFavorite(nasaId) {
-    const favorites = getFavorites();
+    const favorites =
+        getFavorites();
 
-    const updatedFavorites = favorites.filter(
-        (favorite) => favorite.nasaId !== nasaId
+    const updatedFavorites =
+        favorites.filter(
+            (favorite) =>
+                favorite.nasaId !== nasaId
+        );
+
+    saveFavorites(
+        updatedFavorites
     );
-
-    saveFavorites(updatedFavorites);
 
     return updatedFavorites;
 }

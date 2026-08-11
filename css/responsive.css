@@ -1,24 +1,104 @@
-@media (max-width: 700px) {
+/* ========================================
+   Nebula Explorer
+   responsive.css
+   Responsive layout adjustments
+======================================== */
+
+
+/* ========================================
+   Tablets and smaller screens
+======================================== */
+
+@media (max-width: 900px) {
+
     header {
         flex-direction: column;
+
+        align-items: center;
+
         text-align: center;
     }
 
     nav {
-        width: 100%;
+        flex-wrap: wrap;
+
         justify-content: center;
-    }
-
-    .hero {
-        padding-block: 3.5rem;
-    }
-
-    #apod {
-        padding: 1.25rem;
     }
 
     .section-heading {
         grid-template-columns: 1fr;
+
+        gap: 0.75rem;
+    }
+
+    .hero {
+        padding-block: 4rem;
+    }
+}
+
+
+/* ========================================
+   Mobile Devices
+======================================== */
+
+@media (max-width: 700px) {
+
+    main {
+        width:
+            min(100% - 1rem,
+                var(--max-width));
+    }
+
+    header {
+        position: static;
+
+        gap: 1rem;
+
+        padding: 1rem;
+    }
+
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    nav {
+        width: 100%;
+
+        gap: 0.75rem;
+    }
+
+    nav a {
+        padding: 0.4rem;
+    }
+
+    #language-toggle {
+        width: 100%;
+
+        max-width: 220px;
+    }
+
+    .hero {
+        padding:
+            3rem 0.75rem;
+    }
+
+    .hero h2 {
+        font-size:
+            clamp(2rem,
+                12vw,
+                3rem);
+    }
+
+    #apod,
+    .catalog-section {
+        padding: 1.25rem;
+
+        border-radius: 1rem;
+    }
+
+    .section-heading {
+        grid-template-columns: 1fr;
+
         gap: 0.75rem;
     }
 
@@ -26,11 +106,77 @@
         flex-direction: column;
     }
 
-    .catalog-section {
-        padding: 1.25rem;
+    .search-controls button {
+        width: 100%;
     }
 
     .nebula-grid {
         grid-template-columns: 1fr;
+    }
+
+    .card-details div {
+        grid-template-columns: 1fr;
+
+        gap: 0.15rem;
+    }
+
+    .nebula-card>img {
+        height: 200px;
+    }
+
+    .apod-card img {
+        max-height: 400px;
+    }
+}
+
+
+/* ========================================
+   Very Small Mobile Devices
+======================================== */
+
+@media (max-width: 420px) {
+
+    header h1 {
+        font-size: 1.2rem;
+    }
+
+    nav {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    nav a {
+        text-align: center;
+    }
+
+    #language-toggle {
+        max-width: none;
+    }
+
+    .hero {
+        padding:
+            2.5rem 0.5rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    #apod,
+    .catalog-section {
+        padding: 1rem;
+    }
+
+    .nebula-card-content {
+        padding: 1rem;
+    }
+
+    .search-hint {
+        font-size: 0.85rem;
+    }
+
+    footer {
+        font-size: 0.9rem;
     }
 }

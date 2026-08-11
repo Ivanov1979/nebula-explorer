@@ -4,12 +4,6 @@
 // Creates and updates interface content
 // ========================================
 
-/**
- * Safely converts text into HTML-safe content.
- *
- * @param {unknown} value
- * @returns {string}
- */
 function escapeHtml(value) {
     return String(value ?? "")
         .replaceAll("&", "&amp;")
@@ -19,11 +13,6 @@ function escapeHtml(value) {
         .replaceAll("'", "&#039;");
 }
 
-/**
- * Displays NASA's Astronomy Picture of the Day.
- *
- * @param {Object} data
- */
 export function displayApod(data) {
     const container = document.querySelector("#apod-container");
 
@@ -40,27 +29,24 @@ export function displayApod(data) {
     const mediaUrl = data.hdurl || data.url || "";
     const mediaType = data.media_type || "image";
 
-    let mediaMarkup = "";
-
-    if (mediaType === "video") {
-        mediaMarkup = `
-      <a
-        class="apod-video-link"
-        href="${escapeHtml(mediaUrl)}"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        View today's NASA video
-      </a>
-    `;
-    } else {
-        mediaMarkup = `
-      <img
-        src="${escapeHtml(mediaUrl)}"
-        alt="${title}"
-      >
-    `;
-    }
+    const mediaMarkup =
+        mediaType === "video"
+            ? `
+        <a
+          class="apod-video-link"
+          href="${escapeHtml(mediaUrl)}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View today's NASA video
+        </a>
+      `
+            : `
+        <img
+          src="${escapeHtml(mediaUrl)}"
+          alt="${title}"
+        >
+      `;
 
     container.innerHTML = `
     <article class="apod-card">
@@ -72,11 +58,6 @@ export function displayApod(data) {
   `;
 }
 
-/**
- * Displays an APOD error message.
- *
- * @param {string} message
- */
 export function displayApodError(message) {
     const container = document.querySelector("#apod-container");
 
@@ -91,88 +72,100 @@ export function displayApodError(message) {
   `;
 }
 
-/**
- * Creates one NASA image result card.
- *
- * @param {Object} item
- * @returns {string}
- */
-function createNebulaCard(item) {
+function getNebulaData(item) {
     const information = item.data?.[0];
     const image = item.links?.[0];
 
     if (!information || !image?.href) {
+        return null;
+    }
+
+    return {
+        nasaId: information.nasa_id || crypto.randomUUID(),
+        title: information.title || "Untitled NASA image",
+        description:
+            information.description ||
+            "No description is available for this image.",
+        date: information.date_created
+            ? information.date_created.slice(0, 10)
+            : "Date unavailable",
+        center: information.center || "NASA",
+        photographer:
+            information.photographer || "Not specified",
+        location: information.location || "Not specified",
+        keywords: Array.isArray(information.keywords)
+            ? information.keywords.slice(0, 4)
+            : [],
+        imageUrl: image.href
+    };
+}
+
+function createNebulaCard(item) {
+    const nebula = getNebulaData(item);
+
+    if (!nebula) {
         return "";
     }
 
-    const title = information.title || "Untitled NASA image";
-    const description =
-        information.description ||
-        "No description is available for this image.";
-
-    const date = information.date_created
-        ? information.date_created.slice(0, 10)
-        : "Date unavailable";
-
-    const nasaId = information.nasa_id || "Unknown";
-    const center = information.center || "NASA";
-    const photographer =
-        information.photographer || "Not specified";
-    const location = information.location || "Not specified";
-
-    const keywords = Array.isArray(information.keywords)
-        ? information.keywords.slice(0, 4).join(", ")
-        : "None listed";
+    const serializedNebula = escapeHtml(
+        JSON.stringify(nebula)
+    );
 
     return `
     <article class="nebula-card">
       <img
-        src="${escapeHtml(image.href)}"
-        alt="${escapeHtml(title)}"
+        src="${escapeHtml(nebula.imageUrl)}"
+        alt="${escapeHtml(nebula.title)}"
         loading="lazy"
       >
 
       <div class="nebula-card-content">
-        <p class="card-date">${escapeHtml(date)}</p>
+        <p class="card-date">
+          ${escapeHtml(nebula.date)}
+        </p>
 
-        <h3>${escapeHtml(title)}</h3>
+        <h3>${escapeHtml(nebula.title)}</h3>
 
         <p class="card-description">
-          ${escapeHtml(description)}
+          ${escapeHtml(nebula.description)}
         </p>
 
         <dl class="card-details">
           <div>
             <dt>NASA ID</dt>
-            <dd>${escapeHtml(nasaId)}</dd>
+            <dd>${escapeHtml(nebula.nasaId)}</dd>
           </div>
 
           <div>
             <dt>Center</dt>
-            <dd>${escapeHtml(center)}</dd>
+            <dd>${escapeHtml(nebula.center)}</dd>
           </div>
 
           <div>
             <dt>Photographer</dt>
-            <dd>${escapeHtml(photographer)}</dd>
+            <dd>${escapeHtml(nebula.photographer)}</dd>
           </div>
 
           <div>
             <dt>Location</dt>
-            <dd>${escapeHtml(location)}</dd>
+            <dd>${escapeHtml(nebula.location)}</dd>
           </div>
 
           <div>
             <dt>Keywords</dt>
-            <dd>${escapeHtml(keywords)}</dd>
+            <dd>
+              ${escapeHtml(
+        nebula.keywords.join(", ") || "None listed"
+    )}
+            </dd>
           </div>
         </dl>
 
         <button
           class="favorite-button"
           type="button"
-          data-nasa-id="${escapeHtml(nasaId)}"
-          aria-label="Save ${escapeHtml(title)} as a favorite"
+          data-action="add-favorite"
+          data-nebula='${serializedNebula}'
         >
           ♡ Add to favorites
         </button>
@@ -181,11 +174,6 @@ function createNebulaCard(item) {
   `;
 }
 
-/**
- * Displays NASA search results dynamically.
- *
- * @param {Object[]} items
- */
 export function displayNebulaResults(items) {
     const resultsContainer =
         document.querySelector("#nebula-results");
@@ -221,11 +209,6 @@ export function displayNebulaResults(items) {
         .join("");
 }
 
-/**
- * Shows a loading message while NASA search results are loading.
- *
- * @param {string} searchTerm
- */
 export function displaySearchLoading(searchTerm) {
     const status = document.querySelector("#search-status");
     const results = document.querySelector("#nebula-results");
@@ -245,11 +228,6 @@ export function displaySearchLoading(searchTerm) {
     }
 }
 
-/**
- * Shows a successful search message.
- *
- * @param {number} numberOfResults
- */
 export function displaySearchSuccess(numberOfResults) {
     const status = document.querySelector("#search-status");
 
@@ -264,11 +242,6 @@ export function displaySearchSuccess(numberOfResults) {
         `${numberOfResults} NASA ${resultWord} found.`;
 }
 
-/**
- * Displays a NASA search error.
- *
- * @param {string} message
- */
 export function displaySearchError(message) {
     const status = document.querySelector("#search-status");
     const results = document.querySelector("#nebula-results");
@@ -284,4 +257,88 @@ export function displaySearchError(message) {
       </p>
     `;
     }
+}
+
+export function displayFavorites(favorites) {
+    const container =
+        document.querySelector("#favorites-container");
+
+    if (!container) {
+        return;
+    }
+
+    if (!Array.isArray(favorites) || favorites.length === 0) {
+        container.classList.remove("nebula-grid");
+
+        container.innerHTML = `
+      <p class="empty-message">
+        No favorites saved yet.
+      </p>
+    `;
+        return;
+    }
+
+    container.classList.add("nebula-grid");
+
+    container.innerHTML = favorites
+        .map(
+            (favorite) => `
+        <article class="nebula-card">
+          <img
+            src="${escapeHtml(favorite.imageUrl)}"
+            alt="${escapeHtml(favorite.title)}"
+            loading="lazy"
+          >
+
+          <div class="nebula-card-content">
+            <p class="card-date">
+              ${escapeHtml(favorite.date)}
+            </p>
+
+            <h3>${escapeHtml(favorite.title)}</h3>
+
+            <p class="card-description">
+              ${escapeHtml(favorite.description)}
+            </p>
+
+            <dl class="card-details">
+              <div>
+                <dt>NASA ID</dt>
+                <dd>${escapeHtml(favorite.nasaId)}</dd>
+              </div>
+
+              <div>
+                <dt>Center</dt>
+                <dd>${escapeHtml(favorite.center)}</dd>
+              </div>
+
+              <div>
+                <dt>Location</dt>
+                <dd>${escapeHtml(favorite.location)}</dd>
+              </div>
+            </dl>
+
+            <button
+              class="remove-favorite-button"
+              type="button"
+              data-action="remove-favorite"
+              data-nasa-id="${escapeHtml(favorite.nasaId)}"
+            >
+              Remove favorite
+            </button>
+          </div>
+        </article>
+      `
+        )
+        .join("");
+}
+
+export function showFavoriteMessage(message) {
+    const status = document.querySelector("#search-status");
+
+    if (!status) {
+        return;
+    }
+
+    status.textContent = message;
 }

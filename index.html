@@ -10,106 +10,188 @@
     <meta name="description" content="Explore the universe through NASA astronomy images.">
 
     <link rel="stylesheet" href="css/styles.css">
+
     <link rel="stylesheet" href="css/responsive.css">
 </head>
 
 <body>
 
     <header>
+
         <h1>🌌 Nebula Explorer</h1>
 
         <nav aria-label="Main navigation">
-            <a href="#apod">Home</a>
-            <a href="#catalog">Search</a>
-            <a href="#favorites">Favorites</a>
+
+            <a href="#apod" data-i18n="home">
+                Home
+            </a>
+
+            <a href="#catalog" data-i18n="searchNav">
+                Search
+            </a>
+
+            <a href="#favorites" data-i18n="favoritesNav">
+                Favorites
+            </a>
+
+            <button id="language-toggle" type="button">
+                Español
+            </button>
+
         </nav>
+
     </header>
 
     <main>
 
-        <section class="hero">
-            <h2>Discover the Universe</h2>
+        <!-- Hero Section -->
 
-            <p>
-                Explore beautiful nebulae using NASA data and interactive astronomy
-                tools.
+        <section class="hero">
+
+            <h2 data-i18n="heroTitle">
+                Discover the Universe
+            </h2>
+
+            <p data-i18n="heroText">
+                Explore beautiful nebulae using NASA data and interactive astronomy tools.
             </p>
+
         </section>
+
+        <!-- Astronomy Picture of the Day -->
 
         <section id="apod">
-            <h2>Astronomy Picture of the Day</h2>
+
+            <h2 data-i18n="apodTitle">
+                Astronomy Picture of the Day
+            </h2>
 
             <div id="apod-container">
-                <div class="loading" aria-label="Loading NASA image"></div>
+
+                <div class="loading" aria-label="Loading NASA image">
+                </div>
+
             </div>
+
         </section>
+
+        <!-- NASA Search -->
 
         <section id="catalog" class="catalog-section">
 
             <div class="section-heading">
+
                 <div>
-                    <p class="eyebrow">NASA Image Library</p>
-                    <h2>Explore Nebulae</h2>
+
+                    <p class="eyebrow" data-i18n="libraryLabel">
+                        NASA Image Library
+                    </p>
+
+                    <h2 data-i18n="exploreTitle">
+                        Explore Nebulae
+                    </h2>
+
                 </div>
 
-                <p>
-                    Search NASA's astronomical image collection and discover remarkable
-                    nebulae throughout the universe.
+                <p data-i18n="catalogDescription">
+                    Search NASA's astronomical image collection and discover remarkable nebulae throughout the universe.
                 </p>
+
             </div>
 
             <form id="search-form" class="search-form">
 
-                <label for="search-input">
+                <label for="search-input" data-i18n="searchLabel">
+
                     Search for a nebula
+
                 </label>
 
                 <div class="search-controls">
 
-                    <input id="search-input" name="search" type="search" value="nebula"
+                    <input id="search-input" name="search" type="search" value="Orion Nebula"
                         placeholder="Example: Orion Nebula" required>
 
-                    <button type="submit">
+                    <button type="submit" data-i18n="searchButton">
+
                         Search NASA
+
                     </button>
 
                 </div>
 
+                <!-- Live search feedback -->
+
+                <p id="search-hint" class="search-hint" aria-live="polite">
+
+                    Try searching for Orion Nebula, Carina Nebula, or Horsehead Nebula.
+
+                </p>
+
             </form>
 
-            <div id="search-status" class="search-status" role="status" aria-live="polite"></div>
+            <div id="search-status" class="search-status" role="status" aria-live="polite">
+            </div>
 
-            <div id="nebula-results" class="nebula-grid"></div>
+            <div id="nebula-results" class="nebula-grid">
+            </div>
 
         </section>
 
+        <!-- Favorites -->
+
         <section id="favorites" class="catalog-section">
+
             <div class="section-heading">
+
                 <div>
-                    <p class="eyebrow">Saved Collection</p>
-                    <h2>Favorites</h2>
+
+                    <p class="eyebrow" data-i18n="savedCollection">
+
+                        Saved Collection
+
+                    </p>
+
+                    <h2 data-i18n="favoritesTitle">
+
+                        Favorites
+
+                    </h2>
+
                 </div>
 
-                <p>
-                    Saved nebulae will appear here after the localStorage feature is
-                    added.
+                <p data-i18n="favoritesDescription">
+
+                    Your saved nebulae remain available after refreshing the page.
+
                 </p>
+
             </div>
 
             <div id="favorites-container">
-                <p class="empty-message">
+
+                <p class="empty-message" data-i18n="noFavorites">
+
                     No favorites saved yet.
+
                 </p>
+
             </div>
+
         </section>
 
     </main>
 
     <footer>
-        <p>© 2026 Ivan Sanhueza | WDD 330 Final Project</p>
+
+        <p>
+            © 2026 Ivan Sanhueza | WDD 330 Final Project
+        </p>
+
     </footer>
 
-    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/main.js">
+    </script>
 
 </body>
 

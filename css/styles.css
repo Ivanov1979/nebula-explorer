@@ -1,3 +1,9 @@
+/* ========================================
+   Nebula Explorer
+   styles.css
+   Main application styles
+======================================== */
+
 :root {
     --background: #050816;
     --surface: #111936;
@@ -6,8 +12,14 @@
     --secondary: #38bdf8;
     --text: #f8fafc;
     --muted-text: #cbd5e1;
+    --danger: #ef4444;
     --max-width: 1100px;
 }
+
+
+/* ========================================
+   Global Styles
+======================================== */
 
 * {
     box-sizing: border-box;
@@ -15,23 +27,65 @@
     padding: 0;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     min-height: 100vh;
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--text);
-    background:
-        radial-gradient(circle at top, #172554 0%, var(--background) 45%);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
     line-height: 1.6;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(circle at top,
+            #172554 0%,
+            var(--background) 45%);
 }
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+
+/* ========================================
+   Header and Navigation
+======================================== */
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     gap: 2rem;
-    padding: 1.25rem max(1.5rem, calc((100% - var(--max-width)) / 2));
-    background-color: rgb(5 8 22 / 85%);
-    border-bottom: 1px solid rgb(255 255 255 / 10%);
+
+    padding:
+        1.25rem max(1.5rem,
+            calc((100% - var(--max-width)) / 2));
+
+    background-color: rgb(5 8 22 / 90%);
+
+    border-bottom:
+        1px solid rgb(255 255 255 / 10%);
+
+    position: sticky;
+    top: 0;
+
+    z-index: 100;
+
+    backdrop-filter: blur(10px);
 }
 
 header h1 {
@@ -40,13 +94,18 @@ header h1 {
 
 nav {
     display: flex;
+    align-items: center;
+
     gap: 1.5rem;
 }
 
 nav a {
     color: var(--text);
+
     font-weight: 700;
+
     text-decoration: none;
+
     transition:
         color 0.25s ease,
         transform 0.25s ease;
@@ -55,109 +114,695 @@ nav a {
 nav a:hover,
 nav a:focus-visible {
     color: var(--secondary);
+
     transform: translateY(-2px);
 }
 
+
+/* ========================================
+   Language Button
+======================================== */
+
+#language-toggle {
+    padding: 0.5rem 0.9rem;
+
+    color: var(--text);
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    background-color: transparent;
+
+    border:
+        1px solid var(--secondary);
+
+    border-radius: 0.6rem;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+#language-toggle:hover,
+#language-toggle:focus-visible {
+    color: var(--background);
+
+    background-color: var(--secondary);
+
+    transform: translateY(-2px);
+}
+
+
+/* ========================================
+   Main Layout
+======================================== */
+
 main {
-    width: min(100% - 2rem, var(--max-width));
+    width:
+        min(100% - 2rem,
+            var(--max-width));
+
     margin-inline: auto;
 }
 
+
+/* ========================================
+   Hero Section
+======================================== */
+
 .hero {
     padding: 5rem 1rem;
+
     text-align: center;
 }
 
 .hero h2 {
     margin-bottom: 1rem;
-    font-size: clamp(2rem, 6vw, 4rem);
+
+    font-size:
+        clamp(2rem,
+            6vw,
+            4rem);
+
     line-height: 1.1;
+
+    background:
+        linear-gradient(90deg,
+            var(--text),
+            var(--secondary),
+            var(--primary));
+
+    background-clip: text;
+
+    color: transparent;
+
+    animation:
+        hero-entry 0.8s ease both;
 }
 
 .hero p {
     max-width: 650px;
+
     margin-inline: auto;
+
     color: var(--muted-text);
+
     font-size: 1.1rem;
 }
 
+
+/* ========================================
+   APOD Section
+======================================== */
+
 #apod {
     margin-bottom: 4rem;
+
     padding: 2rem;
-    background-color: rgb(17 25 54 / 88%);
-    border: 1px solid rgb(255 255 255 / 10%);
+
+    background-color:
+        rgb(17 25 54 / 88%);
+
+    border:
+        1px solid rgb(255 255 255 / 10%);
+
     border-radius: 1.25rem;
-    box-shadow: 0 1rem 3rem rgb(0 0 0 / 30%);
+
+    box-shadow:
+        0 1rem 3rem rgb(0 0 0 / 30%);
 }
 
 #apod>h2 {
     margin-bottom: 1.5rem;
+
     color: var(--secondary);
+
     text-align: center;
 }
 
 #apod-container {
     display: grid;
+
     gap: 1.5rem;
+
     place-items: center;
 }
 
-#apod-container h3 {
+.apod-card {
+    display: grid;
+
+    gap: 1.25rem;
+
+    width: 100%;
+}
+
+.apod-card h3 {
     font-size: 1.6rem;
+
     text-align: center;
 }
 
-#apod-container img {
+.apod-date {
+    color: var(--secondary);
+
+    font-weight: 700;
+
+    text-align: center;
+}
+
+.apod-card img {
     width: 100%;
+
     max-width: 800px;
+
     max-height: 550px;
+
+    margin-inline: auto;
+
     object-fit: cover;
+
     border-radius: 1rem;
-    box-shadow: 0 1rem 2rem rgb(0 0 0 / 35%);
+
+    box-shadow:
+        0 1rem 2rem rgb(0 0 0 / 35%);
+
     transition:
         transform 0.35s ease,
         box-shadow 0.35s ease;
 }
 
-#apod-container img:hover {
+.apod-card img:hover {
     transform: scale(1.015);
-    box-shadow: 0 1.25rem 2.5rem rgb(0 0 0 / 45%);
+
+    box-shadow:
+        0 1.25rem 2.5rem rgb(0 0 0 / 45%);
 }
 
-#apod-container p {
+.apod-card>p:last-child {
     max-width: 850px;
+
+    margin-inline: auto;
+
     color: var(--muted-text);
 }
 
-footer {
-    padding: 2rem 1rem;
-    color: var(--muted-text);
-    text-align: center;
-    background-color: #030712;
-    border-top: 1px solid rgb(255 255 255 / 10%);
+.apod-video-link {
+    display: inline-block;
+
+    width: fit-content;
+
+    margin-inline: auto;
+
+    padding: 0.9rem 1.25rem;
+
+    color: white;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    background:
+        linear-gradient(135deg,
+            var(--primary),
+            var(--secondary));
+
+    border-radius: 0.75rem;
 }
+
+
+/* ========================================
+   Catalog Sections
+======================================== */
+
+.catalog-section {
+    margin-bottom: 4rem;
+
+    padding: 2rem;
+
+    background-color:
+        rgb(17 25 54 / 88%);
+
+    border:
+        1px solid rgb(255 255 255 / 10%);
+
+    border-radius: 1.25rem;
+
+    box-shadow:
+        0 1rem 3rem rgb(0 0 0 / 30%);
+}
+
+.section-heading {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 2rem;
+
+    align-items: end;
+
+    margin-bottom: 2rem;
+}
+
+.section-heading h2 {
+    color: var(--secondary);
+
+    font-size:
+        clamp(1.8rem,
+            4vw,
+            2.75rem);
+}
+
+.section-heading>p {
+    color: var(--muted-text);
+}
+
+.eyebrow {
+    margin-bottom: 0.25rem;
+
+    color: var(--primary);
+
+    font-size: 0.8rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.12rem;
+
+    text-transform: uppercase;
+}
+
+
+/* ========================================
+   Search Form
+======================================== */
+
+.search-form {
+    margin-bottom: 1.5rem;
+}
+
+.search-form label {
+    display: block;
+
+    margin-bottom: 0.5rem;
+
+    font-weight: 700;
+}
+
+.search-controls {
+    display: flex;
+
+    gap: 0.75rem;
+}
+
+.search-controls input {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 0.85rem 1rem;
+
+    color: var(--text);
+
+    background-color: var(--background);
+
+    border:
+        1px solid rgb(255 255 255 / 25%);
+
+    border-radius: 0.75rem;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.search-controls input:focus {
+    border-color: var(--secondary);
+
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px rgb(56 189 248 / 25%);
+}
+
+.search-controls button,
+.favorite-button {
+    padding: 0.85rem 1.1rem;
+
+    color: white;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(135deg,
+            var(--primary),
+            var(--secondary));
+
+    border: 0;
+
+    border-radius: 0.75rem;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.search-controls button:hover,
+.search-controls button:focus-visible,
+.favorite-button:hover,
+.favorite-button:focus-visible {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0.75rem 1.5rem rgb(56 189 248 / 20%);
+}
+
+
+/* ========================================
+   Search Hint
+======================================== */
+
+.search-hint {
+    margin-top: 0.75rem;
+
+    color: var(--muted-text);
+
+    font-size: 0.9rem;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+}
+
+.search-form:focus-within .search-hint {
+    color: var(--secondary);
+
+    transform: translateX(5px);
+}
+
+.search-status {
+    min-height: 1.75rem;
+
+    margin-bottom: 1rem;
+
+    color: var(--muted-text);
+}
+
+
+/* ========================================
+   Nebula Grid
+======================================== */
+
+.nebula-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit,
+            minmax(260px, 1fr));
+
+    gap: 1.5rem;
+}
+
+
+/* ========================================
+   Nebula Cards
+======================================== */
+
+.nebula-card {
+    overflow: hidden;
+
+    background-color:
+        var(--surface-light);
+
+    border:
+        1px solid rgb(255 255 255 / 10%);
+
+    border-radius: 1rem;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+
+    animation:
+        card-entry 0.5s ease both;
+}
+
+.nebula-card:hover {
+    transform:
+        translateY(-8px);
+
+    box-shadow:
+        0 1.25rem 2rem rgb(0 0 0 / 35%);
+}
+
+.nebula-card>img {
+    width: 100%;
+
+    height: 220px;
+
+    object-fit: cover;
+
+    transition:
+        transform 0.4s ease;
+}
+
+.nebula-card:hover>img {
+    transform: scale(1.06);
+}
+
+.nebula-card-content {
+    display: grid;
+
+    gap: 1rem;
+
+    padding: 1.25rem;
+}
+
+.nebula-card-content h3 {
+    line-height: 1.25;
+}
+
+.card-date {
+    color: var(--secondary);
+
+    font-size: 0.9rem;
+
+    font-weight: 700;
+}
+
+.card-description {
+    display: -webkit-box;
+
+    overflow: hidden;
+
+    color: var(--muted-text);
+
+    -webkit-box-orient: vertical;
+
+    -webkit-line-clamp: 5;
+}
+
+
+/* ========================================
+   Card Details
+======================================== */
+
+.card-details {
+    display: grid;
+
+    gap: 0.65rem;
+}
+
+.card-details div {
+    display: grid;
+
+    grid-template-columns:
+        100px 1fr;
+
+    gap: 0.5rem;
+}
+
+.card-details dt {
+    color: var(--secondary);
+
+    font-weight: 700;
+}
+
+.card-details dd {
+    overflow-wrap: anywhere;
+
+    color: var(--muted-text);
+}
+
+
+/* ========================================
+   Favorite Buttons
+======================================== */
+
+.favorite-button:disabled {
+    cursor: not-allowed;
+
+    opacity: 0.7;
+
+    transform: none;
+}
+
+.remove-favorite-button {
+    padding: 0.85rem 1.1rem;
+
+    color: white;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(135deg,
+            var(--danger),
+            #be123c);
+
+    border: 0;
+
+    border-radius: 0.75rem;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.remove-favorite-button:hover,
+.remove-favorite-button:focus-visible {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0.75rem 1.5rem rgb(239 68 68 / 25%);
+}
+
+
+/* ========================================
+   Loading and Messages
+======================================== */
 
 .loading {
     width: 3rem;
+
     height: 3rem;
-    border: 0.35rem solid rgb(255 255 255 / 20%);
-    border-top-color: var(--secondary);
+
+    margin: 2rem auto;
+
+    border:
+        0.35rem solid rgb(255 255 255 / 20%);
+
+    border-top-color:
+        var(--secondary);
+
     border-radius: 50%;
-    animation: spin 0.85s linear infinite;
+
+    animation:
+        spin 0.85s linear infinite;
 }
 
 .error-message {
     padding: 1rem;
+
     color: #fecaca;
-    background-color: rgb(127 29 29 / 55%);
-    border: 1px solid #ef4444;
+
+    background-color:
+        rgb(127 29 29 / 55%);
+
+    border:
+        1px solid var(--danger);
+
     border-radius: 0.75rem;
 }
+
+.empty-message {
+    grid-column: 1 / -1;
+
+    padding: 2rem;
+
+    color: var(--muted-text);
+
+    text-align: center;
+}
+
+
+/* ========================================
+   Footer
+======================================== */
+
+footer {
+    margin-top: 4rem;
+
+    padding: 2rem 1rem;
+
+    color: var(--muted-text);
+
+    text-align: center;
+
+    background-color: #030712;
+
+    border-top:
+        1px solid rgb(255 255 255 / 10%);
+}
+
+
+/* ========================================
+   Animations
+======================================== */
 
 @keyframes spin {
     to {
         transform: rotate(360deg);
     }
+}
+
+@keyframes card-entry {
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+@keyframes hero-entry {
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* ========================================
+   Accessibility
+======================================== */
+
+a:focus-visible,
+button:focus-visible {
+    outline:
+        3px solid var(--secondary);
+
+    outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -166,225 +811,14 @@ footer {
     *::before,
     *::after {
         scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
 
-    .catalog-section {
-        margin-bottom: 4rem;
-        padding: 2rem;
-        background-color: rgb(17 25 54 / 88%);
-        border: 1px solid rgb(255 255 255 / 10%);
-        border-radius: 1.25rem;
-        box-shadow: 0 1rem 3rem rgb(0 0 0 / 30%);
-    }
+        animation-duration:
+            0.01ms !important;
 
-    .section-heading {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 2rem;
-        align-items: end;
-        margin-bottom: 2rem;
-    }
+        animation-iteration-count:
+            1 !important;
 
-    .section-heading h2 {
-        color: var(--secondary);
-        font-size: clamp(1.8rem, 4vw, 2.75rem);
-    }
-
-    .section-heading>p {
-        color: var(--muted-text);
-    }
-
-    .eyebrow {
-        color: var(--primary);
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.12rem;
-        text-transform: uppercase;
-    }
-
-    .search-form {
-        margin-bottom: 1.5rem;
-    }
-
-    .search-form label {
-        display: block;
-        margin-bottom: 0.5rem;
-        font-weight: 700;
-    }
-
-    .search-controls {
-        display: flex;
-        gap: 0.75rem;
-    }
-
-    .search-controls input {
-        flex: 1;
-        min-width: 0;
-        padding: 0.85rem 1rem;
-        color: var(--text);
-        background-color: var(--background);
-        border: 1px solid rgb(255 255 255 / 25%);
-        border-radius: 0.75rem;
-        font: inherit;
-    }
-
-    .search-controls input:focus {
-        border-color: var(--secondary);
-        outline: 3px solid rgb(56 189 248 / 25%);
-    }
-
-    .search-controls button,
-    .favorite-button {
-        padding: 0.85rem 1.1rem;
-        color: white;
-        font: inherit;
-        font-weight: 700;
-        cursor: pointer;
-        background: linear-gradient(135deg,
-                var(--primary),
-                var(--secondary));
-        border: 0;
-        border-radius: 0.75rem;
-        transition:
-            transform 0.25s ease,
-            box-shadow 0.25s ease;
-    }
-
-    .search-controls button:hover,
-    .favorite-button:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 0.75rem 1.5rem rgb(56 189 248 / 20%);
-    }
-
-    .search-status {
-        min-height: 1.75rem;
-        margin-bottom: 1rem;
-        color: var(--muted-text);
-    }
-
-    .nebula-grid {
-        display: grid;
-        grid-template-columns:
-            repeat(auto-fit, minmax(260px, 1fr));
-        gap: 1.5rem;
-    }
-
-    .nebula-card {
-        overflow: hidden;
-        background-color: var(--surface-light);
-        border: 1px solid rgb(255 255 255 / 10%);
-        border-radius: 1rem;
-        transition:
-            transform 0.3s ease,
-            box-shadow 0.3s ease;
-        animation: card-entry 0.5s ease both;
-    }
-
-    .nebula-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 1.25rem 2rem rgb(0 0 0 / 35%);
-    }
-
-    .nebula-card>img {
-        width: 100%;
-        height: 220px;
-        object-fit: cover;
-        transition: transform 0.4s ease;
-    }
-
-    .nebula-card:hover>img {
-        transform: scale(1.06);
-    }
-
-    .nebula-card-content {
-        display: grid;
-        gap: 1rem;
-        padding: 1.25rem;
-    }
-
-    .nebula-card-content h3 {
-        line-height: 1.25;
-    }
-
-    .card-date {
-        color: var(--secondary);
-        font-size: 0.9rem;
-        font-weight: 700;
-    }
-
-    .card-description {
-        display: -webkit-box;
-        overflow: hidden;
-        color: var(--muted-text);
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 4;
-    }
-
-    .card-details {
-        display: grid;
-        gap: 0.65rem;
-    }
-
-    .card-details div {
-        display: grid;
-        grid-template-columns: 90px 1fr;
-        gap: 0.5rem;
-    }
-
-    .card-details dt {
-        color: var(--secondary);
-        font-weight: 700;
-    }
-
-    .card-details dd {
-        overflow-wrap: anywhere;
-        color: var(--muted-text);
-    }
-
-    .empty-message {
-        grid-column: 1 / -1;
-        padding: 2rem;
-        text-align: center;
-    }
-
-    @keyframes card-entry {
-        from {
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .remove-favorite-button {
-        padding: 0.85rem 1.1rem;
-        color: white;
-        font: inherit;
-        font-weight: 700;
-        cursor: pointer;
-        background: linear-gradient(135deg, #ef4444, #be123c);
-        border: 0;
-        border-radius: 0.75rem;
-        transition:
-            transform 0.25s ease,
-            box-shadow 0.25s ease;
-    }
-
-    .remove-favorite-button:hover,
-    .remove-favorite-button:focus-visible {
-        transform: translateY(-3px);
-        box-shadow: 0 0.75rem 1.5rem rgb(239 68 68 / 25%);
-    }
-
-    .favorite-button:disabled {
-        cursor: not-allowed;
-        opacity: 0.7;
-        transform: none;
+        transition-duration:
+            0.01ms !important;
     }
 }
